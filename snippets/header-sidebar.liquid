@@ -123,71 +123,32 @@ therefore using a different structure for the Shadow DOM template
                 {{- link.title -}}
               </button>
 
-              {%- comment -%} Check if this is Shop menu and we have custom mega menu data {%- endcomment -%}
-              {%- assign is_shop_menu = false -%}
-              
-              {%- if link_title_downcase == 'shop' -%}
-                {%- comment -%} Try multiple ways to access shop mega menu data {%- endcomment -%}
-                {%- for template_section in template.sections -%}
-                  {%- if template_section.type == 'shop-mega-menu' and template_section.blocks.size > 0 -%}
-                    {%- assign shop_mega_menu_section = template_section -%}
-                    {%- assign is_shop_menu = true -%}
-                    {%- break -%}
-                  {%- endif -%}
+              <ul class="header-sidebar__linklist {% if show_dividers %}divide-y{% endif %} unstyled-list" role="list">
+                {%- for sub_link in link.links -%}
+                  <li>
+                    {%- if sub_link.links.size > 0 -%}
+                      <accordion-disclosure>
+                        <details class="accordion__disclosure group" {% if open_second_level_menus %}open{% endif %}>
+                          <summary class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %}">
+                            {{- sub_link.title -}}
+                            <span class="animated-plus group-expanded:rotate" aria-hidden="true"></span>
+                          </summary>
+
+                          <div class="header-sidebar__nested-linklist">
+                            {%- for sub_sub_link in sub_link.links -%}
+                              <a href="{{ sub_sub_link.url }}" class="link-faded-reverse">{{ sub_sub_link.title }}</a>
+                            {%- endfor -%}
+                          </div>
+                        </details>
+                      </accordion-disclosure>
+                    {%- else -%}
+                      <a href="{{ sub_link.url }}" class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %}">
+                        {{- sub_link.title -}}
+                      </a>
+                    {%- endif -%}
+                  </li>
                 {%- endfor -%}
-                
-                {%- comment -%} Fallback: check if section exists globally {%- endcomment -%}
-                {%- unless is_shop_menu -%}
-                  {%- if sections['shop-mega-menu'] and sections['shop-mega-menu'].blocks.size > 0 -%}
-                    {%- assign shop_mega_menu_section = sections['shop-mega-menu'] -%}
-                    {%- assign is_shop_menu = true -%}
-                  {%- endif -%}
-                {%- endunless -%}
-              {%- endif -%}
-
-              {%- if is_shop_menu -%}
-                {%- comment -%} Render custom shop mega menu categories {%- endcomment -%}
-                <ul class="header-sidebar__linklist {% if show_dividers %}divide-y{% endif %} unstyled-list" role="list">
-                  {%- assign category_blocks = shop_mega_menu_section.blocks | where: 'type', 'category' -%}
-                  {%- for category_block in category_blocks -%}
-                    {%- assign category_index = forloop.index -%}
-                    <li>
-                      <button type="button" class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %}" aria-controls="shop-category-panel-{{ category_index }}" aria-expanded="false">
-                        {{- category_block.settings.title -}}
-                        {%- render 'icon' with 'chevron-right', width: 12, direction_aware: true -%}
-                      </button>
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              {%- else -%}
-                {%- comment -%} Original Shopify navigation {%- endcomment -%}
-                <ul class="header-sidebar__linklist {% if show_dividers %}divide-y{% endif %} unstyled-list" role="list">
-                  {%- for sub_link in link.links -%}
-                    <li>
-                      {%- if sub_link.links.size > 0 -%}
-                        <accordion-disclosure>
-                          <details class="accordion__disclosure group" {% if open_second_level_menus %}open{% endif %}>
-                            <summary class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %}">
-                              {{- sub_link.title -}}
-                              <span class="animated-plus group-expanded:rotate" aria-hidden="true"></span>
-                            </summary>
-
-                            <div class="header-sidebar__nested-linklist">
-                              {%- for sub_sub_link in sub_link.links -%}
-                                <a href="{{ sub_sub_link.url }}" class="link-faded-reverse">{{ sub_sub_link.title }}</a>
-                              {%- endfor -%}
-                            </div>
-                          </details>
-                        </accordion-disclosure>
-                      {%- else -%}
-                        <a href="{{ sub_link.url }}" class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %}">
-                          {{- sub_link.title -}}
-                        </a>
-                      {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              {%- endif -%}
+              </ul>
 
               {%- liquid
                 assign link_title_downcase = link.title | strip | downcase
@@ -216,63 +177,6 @@ therefore using a different structure for the Shadow DOM template
             </div>
           {%- endif -%}
         {%- endfor -%}
-
-        {%- comment -%} Add category sub-panels for shop mega menu {%- endcomment -%}
-        {%- comment -%} Check if we have shop mega menu data from either template or global sections {%- endcomment -%}
-        {%- assign mega_menu_data = false -%}
-        {%- for template_section in template.sections -%}
-          {%- if template_section.type == 'shop-mega-menu' and template_section.blocks.size > 0 -%}
-            {%- assign shop_mega_menu_data = template_section -%}
-            {%- assign mega_menu_data = true -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        
-        {%- unless mega_menu_data -%}
-          {%- if sections['shop-mega-menu'] and sections['shop-mega-menu'].blocks.size > 0 -%}
-            {%- assign shop_mega_menu_data = sections['shop-mega-menu'] -%}
-            {%- assign mega_menu_data = true -%}
-          {%- endif -%}
-        {%- endunless -%}
-
-        {%- if mega_menu_data -%}
-          {%- assign mega_category_blocks = shop_mega_menu_data.blocks | where: 'type', 'category' -%}
-          {%- for category_block in mega_category_blocks -%}
-            {%- assign category_index = forloop.index -%}
-            <div id="shop-category-panel-{{ category_index }}" class="header-sidebar__sub-panel" hidden>
-              <button type="button" class="header-sidebar__back-button link-faded {% if show_dividers %}is-divided{% endif %} text-with-icon {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %} md:hidden" data-action="close-panel">
-                {%- render 'icon' with 'chevron-left', width: 12, direction_aware: true -%}
-                {{- category_block.settings.title -}}
-              </button>
-
-              <ul class="header-sidebar__linklist {% if show_dividers %}divide-y{% endif %} unstyled-list" role="list">
-                {%- assign current_category_found = false -%}
-                {%- assign items_added = false -%}
-                
-                {%- for block in shop_mega_menu_data.blocks -%}
-                  {%- if block.type == 'category' -%}
-                    {%- if block.id == category_block.id -%}
-                      {%- assign current_category_found = true -%}
-                    {%- elsif current_category_found -%}
-                      {%- comment -%} Hit next category, stop adding items {%- endcomment -%}
-                      {%- break -%}
-                    {%- endif -%}
-                  {%- elsif block.type == 'menu_item' and current_category_found -%}
-                    <li>
-                      <a href="{{ block.settings.url }}" class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %} text-with-icon">
-                        {%- if block.settings.icon -%}
-                          <img src="{{ block.settings.icon | image_url: width: 20 }}" alt="" width="20" height="20" style="margin-right: 8px;">
-                        {%- endif -%}
-                        {{- block.settings.label -}}
-                      </a>
-                    </li>
-                    {%- assign items_added = true -%}
-                  {%- endif -%}
-                {%- endfor -%}
-              </ul>
-            </div>
-          {%- endfor -%}
-        {%- endif -%}
       </div>
     </header-sidebar-collapsible-panel>
   {%- endif -%}

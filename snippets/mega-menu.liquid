@@ -1,34 +1,22 @@
-{%- assign link_handle = link.title | downcase | replace: ' ', '-' -%}
-{%- assign menu_handle = 'mega-menu-' | append: link_handle -%}
-{%- assign nav_menu = linklists[menu_handle] -%}
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+MEGA MENU COMPONENT
+----------------------------------------------------------------------------------------------------------------------
 
-{%- if nav_menu.links.size > 0 -%}
-  <div class="o-mega-menu" {{ block.shopify_attributes }}>
-    <div class="o-mega-menu__content">
-      <div class="o-mega-menu__nav">
-        {%- for category_link in nav_menu.links -%}
-          <div class="o-mega-menu__column">
-            <a href="{{ category_link.url }}" class="o-mega-menu__heading">
-              {%- if category_link.object.metafields.custom.icon -%}
-                <img src="{{ category_link.object.metafields.custom.icon | image_url: width: 24 }}" alt="" class="o-mega-menu__icon">
-              {%- endif -%}
-              {{ category_link.title }}
-            </a>
-            {%- if category_link.links.size > 0 -%}
-              <ul class="o-mega-menu__sublinks">
-                {%- for sub_link in category_link.links -%}
-                  <li><a href="{{ sub_link.url }}">{{ sub_link.title }}</a></li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-          </div>
-        {%- endfor -%}
-      </div>
-    </div>
-  </div>
-{%- else -%}
-  <div class="mega-menu {% if block.settings.images_position == 'left' %}mega-menu--reverse{% endif %}" {{ block.shopify_attributes }}>
-    {%- if link.levels > 0 -%}
+Render the mega-menu. The mega-menu is a kind of menu optimized for showing a large number of items into several
+columns.
+
+********************************************
+Supported variables
+********************************************
+
+* link: the link from which we need to render the mega-menu. The link must always be a second level link, but it can
+        also be empty (no links), which is the case if the merchant only want to show images, for instance.
+* block: the block containing all the information about the menu to render
+{%- endcomment -%}
+
+<div class="mega-menu {% if block.settings.images_position == 'left' %}mega-menu--reverse{% endif %}" {{ block.shopify_attributes }}>
+  {%- if link.levels > 0 -%}
     <ul class="mega-menu__linklist unstyled-list">
       {%- for sub_link in link.links -%}
         <li class="v-stack justify-items-start gap-5">
@@ -52,10 +40,9 @@
     {%- render 'mega-menu-images', context: 'menu', block: block -%}
   {%- endcapture -%}
 
-    {%- if mega_menu_content != blank -%}
-      <div class="mega-menu__promo">
-        {{- mega_menu_content -}}
-      </div>
-    {%- endif -%}
-  </div>
-{%- endif -%}
+  {%- if mega_menu_content != blank -%}
+    <div class="mega-menu__promo">
+      {{- mega_menu_content -}}
+    </div>
+  {%- endif -%}
+</div>
