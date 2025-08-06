@@ -1,0 +1,214 @@
+{%- comment -%}
+  Standalone Shop Mega Menu Section
+  Editable mega menu with icons that can be positioned anywhere
+{%- endcomment -%}
+
+<div class="shop-mega-menu" {{ section.shopify_attributes }}>
+  <div class="shop-mega-menu__content">
+    {%- comment -%} Left side: Menu categories and items {%- endcomment -%}
+    <div class="shop-mega-menu__nav">
+      {%- assign current_category_title = '' -%}
+      {%- assign current_items = '' -%}
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          {%- comment -%} Start new category {%- endcomment -%}
+          {%- if current_category_title != '' -%}
+            {%- comment -%} Close previous category if exists {%- endcomment -%}
+            </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="shop-mega-menu__column" {{ block.shopify_attributes }}>
+            <div class="shop-mega-menu__heading">{{ block.settings.title }}</div>
+            <ul class="shop-mega-menu__sublinks">
+              {%- assign current_category_title = block.settings.title -%}
+        {%- elsif block.type == 'menu_item' -%}
+          {%- comment -%} Add menu item to current category {%- endcomment -%}
+          <li {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.url }}" class="shop-mega-menu__sublink">
+              {%- if block.settings.icon -%}
+                <img src="{{ block.settings.icon | image_url: width: 16 }}" alt="" class="shop-mega-menu__sublink-icon">
+              {%- endif -%}
+              {{ block.settings.label }}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- comment -%} Close last category {%- endcomment -%}
+      {%- if current_category_title != '' -%}
+        </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Right side: Countdown or promo {%- endcomment -%}
+    {%- if section.settings.show_countdown and section.settings.countdown_end_date != blank -%}
+      <div class="shop-mega-menu__promo">
+        <div class="shop-mega-menu__countdown" data-countdown="{{ section.settings.countdown_end_date }}">
+          <div class="shop-mega-menu__countdown-title">
+            {{ section.settings.countdown_title | default: 'Limited Time Offer' }}
+          </div>
+          <div class="shop-mega-menu__countdown-timer">
+            <div class="countdown-item">
+              <span class="countdown-number" data-days>00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-hours>00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-minutes>00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-seconds>00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- comment -%} Countdown Timer JavaScript {%- endcomment -%}
+{%- if section.settings.show_countdown and section.settings.countdown_end_date != blank -%}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const countdownElement = document.querySelector('[data-countdown]');
+      if (!countdownElement) return;
+
+      const endDate = new Date('{{ section.settings.countdown_end_date }}').getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = endDate - now;
+
+        if (distance < 0) {
+          countdownElement.innerHTML = '<div class="countdown-expired">Offer Expired</div>';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownElement.querySelector('[data-days]').textContent = days.toString().padStart(2, '0');
+        countdownElement.querySelector('[data-hours]').textContent = hours.toString().padStart(2, '0');
+        countdownElement.querySelector('[data-minutes]').textContent = minutes.toString().padStart(2, '0');
+        countdownElement.querySelector('[data-seconds]').textContent = seconds.toString().padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shop Mega Menu",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Countdown Timer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show countdown timer",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "countdown_title",
+      "label": "Countdown title",
+      "default": "Limited Time Offer"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "End date & time",
+      "info": "Format: 2024-12-25 23:59"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Header",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title"
+        }
+      ]
+    },
+    {
+      "type": "menu_item",
+      "name": "Menu Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Item Name"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Item URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Item Icon"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop Mega Menu",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Engagement Rings"
+          }
+        },
+        {
+          "type": "menu_item",
+          "settings": {
+            "label": "Solitaire",
+            "url": "/collections/solitaire"
+          }
+        },
+        {
+          "type": "menu_item",
+          "settings": {
+            "label": "Vintage",
+            "url": "/collections/vintage"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Wedding Rings"
+          }
+        },
+        {
+          "type": "menu_item",
+          "settings": {
+            "label": "Women's",
+            "url": "/collections/womens-wedding-rings"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

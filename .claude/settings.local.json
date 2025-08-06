@@ -3,7 +3,11 @@
     "allow": [
       "Bash(git init:*)",
       "Bash(shopify:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(mv:*)",
+      "Bash(true)",
+      "Bash(cp:*)",
+      "Bash(rm:*)"
     ],
     "deny": []
   }

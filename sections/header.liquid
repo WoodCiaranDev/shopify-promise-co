@@ -150,14 +150,14 @@
                   </a>
                 {%- else -%}
                   {%- capture disclosure_content -%}
-                    <details class="header__menu-disclosure">
-                      <summary data-follow-link="{{ link.url }}" class="h6">
-                        {{- link.title -}}
-                      </summary>
+                      <details class="header__menu-disclosure">
+                        <summary data-follow-link="{{ link.url }}" class="h6">
+                          {{- link.title -}}
+                        </summary>
 
-                      {%- if mega_menu_block != '' -%}
-                        {%- render 'mega-menu', link: link, block: mega_menu_block -%}
-                      {%- else -%}
+                        {%- if mega_menu_block != '' -%}
+                          {%- render 'mega-menu', link: link, block: mega_menu_block -%}
+                        {%- else -%}
                         <ul class="header__dropdown-menu {% if link.levels <= 1 %}header__dropdown-menu--restrictable{% endif %} unstyled-list" role="list">
                           {%- for sub_link in link.links -%}
                             <li>
@@ -190,19 +190,19 @@
                     </details>
                   {%- endcapture -%}
 
-                  {% if mega_menu_block != '' %}
-                    <mega-menu-disclosure
-                      follow-summary-link
-                      trigger="{{ section.settings.menu_open_trigger }}"
-                      class="contents"
-                    >
-                      {{- disclosure_content -}}
-                    </mega-menu-disclosure>
-                  {%- else -%}
-                    <dropdown-menu-disclosure follow-summary-link trigger="{{ section.settings.menu_open_trigger }}">
-                      {{- disclosure_content -}}
-                    </dropdown-menu-disclosure>
-                  {%- endif -%}
+                    {% if mega_menu_block != '' %}
+                      <mega-menu-disclosure
+                        follow-summary-link
+                        trigger="{{ section.settings.menu_open_trigger }}"
+                        class="contents"
+                      >
+                        {{- disclosure_content -}}
+                      </mega-menu-disclosure>
+                    {%- else -%}
+                      <dropdown-menu-disclosure follow-summary-link trigger="{{ section.settings.menu_open_trigger }}">
+                        {{- disclosure_content -}}
+                      </dropdown-menu-disclosure>
+                    {%- endif -%}
                 {%- endif -%}
               </li>
             {%- endfor -%}
