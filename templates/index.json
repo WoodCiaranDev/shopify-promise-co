@@ -15,16 +15,16 @@
         "image_wpXLKm": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Untitled_design_-_2026-04-13T155352.999.png",
-            "mobile_image": "shopify://shop_images/Banner_UK_2.png",
-            "subheading": "our most loved promises",
-            "title": "When words aren't enough",
+            "image": "shopify://shop_images/bannerdesk1.heic",
+            "mobile_image": "shopify://shop_images/Banner_UK_d431ad4f-ad5c-4164-b53c-a29ef36ab803.png",
+            "subheading": "<strong>when words aren't enough</strong>",
+            "title": "<strong>Make A Promise</strong>",
             "mobile_text_position": "place-self-end-center text-center",
-            "desktop_text_position": "sm:place-self-center-end sm:text-end",
+            "desktop_text_position": "sm:place-self-end-center sm:text-center",
             "content_max_width": 560,
-            "button_1_text": "Shop All",
-            "button_1_link": "shopify://collections/shop-all",
-            "button_1_style": "solid",
+            "button_1_text": "Top 15 Promise Rings",
+            "button_1_link": "shopify://collections/top-15-promise-rings",
+            "button_1_style": "link",
             "button_1_background": "#f7f5f0",
             "button_1_text_color": "#313030",
             "button_2_text": "",
@@ -42,15 +42,15 @@
         "image_G3TLPH": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/ETHEREAL_SUMMER_2.png",
-            "mobile_image": "shopify://shop_images/Banner_UK_8.png",
-            "subheading": "new in",
-            "title": "ethereal summer",
-            "mobile_text_position": "place-self-center-end text-end",
-            "desktop_text_position": "sm:place-self-start-center sm:text-center",
+            "image": "shopify://shop_images/banners_1315804c-e818-4d5d-93c2-7f646076daa5.png",
+            "mobile_image": "shopify://shop_images/Banner_UK_10_d97c947a-e1d0-497d-9787-37f40df3cd84.png",
+            "subheading": "<em><strong>most loved</strong></em>",
+            "title": "Heirloom Pinky Ring",
+            "mobile_text_position": "place-self-end-center text-center",
+            "desktop_text_position": "sm:place-self-end-center sm:text-center",
             "content_max_width": 780,
-            "button_1_text": "Shop the Collection",
-            "button_1_link": "shopify://collections/ethereal-summer",
+            "button_1_text": "Customise Yours",
+            "button_1_link": "shopify://collections/pinky-promise-rings",
             "button_1_style": "link",
             "button_1_background": "#1c1c1c",
             "button_1_text_color": "#ffffff",
@@ -61,51 +61,23 @@
             "button_2_text_color": "#000000",
             "background": "",
             "background_opacity": 50,
-            "text_color": "#313030",
-            "border_color": "",
-            "gradient_overlay": ""
-          }
-        },
-        "image_jcrmjC": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Untitled_design_-_2026-04-13T152722.239.png",
-            "mobile_image": "shopify://shop_images/Banner_UK_5.png",
-            "subheading": "promises that shape you",
-            "title": "Mark <strong>Your</strong> Moment",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "content_max_width": 800,
-            "button_1_text": "Shop all",
-            "button_1_link": "shopify://collections/shop-all",
-            "button_1_style": "solid",
-            "button_1_background": "#f2eee7",
-            "button_1_text_color": "#000000",
-            "button_2_text": "",
-            "button_2_link": "",
-            "button_2_style": "outline",
-            "button_2_background": "#ffffff",
-            "button_2_text_color": "#000000",
-            "background": "",
-            "background_opacity": 50,
-            "text_color": "#313030",
+            "text_color": "#ffffff",
             "border_color": "",
             "gradient_overlay": ""
           }
         },
         "image_ba3teU": {
           "type": "image",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/6_a824f489-e6cd-4756-aad8-545832a0c286.png",
-            "mobile_image": "shopify://shop_images/8_65e2b098-bc4e-4959-9e1d-bc017c410374.png",
-            "subheading": "Your promise, your way",
-            "title": "Create your signature stack.",
-            "mobile_text_position": "place-self-start-center text-center",
-            "desktop_text_position": "sm:place-self-start sm:text-start",
+            "image": "shopify://shop_images/banners-3.png",
+            "mobile_image": "shopify://shop_images/Banner_UK-2.png",
+            "subheading": "<strong>make it your own</strong>",
+            "title": "Custom Jewelry",
+            "mobile_text_position": "place-self-end-center text-center",
+            "desktop_text_position": "sm:place-self-end-center sm:text-center",
             "content_max_width": 780,
-            "button_1_text": "Shop all",
-            "button_1_link": "shopify://collections/shop-all",
+            "button_1_text": "Create Yours",
+            "button_1_link": "shopify://collections/custom-jewelry",
             "button_1_style": "link",
             "button_1_background": "#ffffff",
             "button_1_text_color": "#000000",
@@ -117,6 +89,34 @@
             "background": "",
             "background_opacity": 50,
             "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": ""
+          }
+        },
+        "image_jcrmjC": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/bannerdesk2.heic",
+            "mobile_image": "shopify://shop_images/bannermobile2.heic",
+            "subheading": "promises that shape you",
+            "title": "Mark <strong>your</strong> Moment",
+            "mobile_text_position": "place-self-start text-start",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 800,
+            "button_1_text": "For her",
+            "button_1_link": "shopify://collections/for-her",
+            "button_1_style": "solid",
+            "button_1_background": "#f2eee7",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 50,
+            "text_color": "#fcfcfc",
             "border_color": "",
             "gradient_overlay": ""
           }
@@ -181,8 +181,8 @@
       "block_order": [
         "image_wpXLKm",
         "image_G3TLPH",
-        "image_jcrmjC",
         "image_ba3teU",
+        "image_jcrmjC",
         "image_jjYcbD",
         "image_6DJTxh"
       ],
@@ -202,13 +202,13 @@
     "category_cards": {
       "type": "category-cards",
       "blocks": {
-        "category_1": {
+        "category_2": {
           "type": "category_image",
           "settings": {
-            "image": "shopify://shop_images/Untitled_design_-_2026-04-06T093421.486.png",
-            "title": "Best Sellers",
-            "description": "<p>discover</p>",
-            "link": "shopify://collections/best-sellers"
+            "image": "shopify://shop_images/Untitled_design_-_2026-07-30T111350.973.png",
+            "title": "Pinky Rings",
+            "description": "<p>trending</p>",
+            "link": "shopify://collections/pinky-promise-rings"
           }
         },
         "category_3": {
@@ -220,30 +220,30 @@
             "link": "shopify://collections/for-her"
           }
         },
+        "category_1": {
+          "type": "category_image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_-_2026-04-06T093421.486.png",
+            "title": "Best Sellers",
+            "description": "<p>discover</p>",
+            "link": "shopify://collections/best-sellers"
+          }
+        },
         "category_4": {
           "type": "category_image",
           "settings": {
-            "image": "shopify://shop_images/Untitled_design_-_2026-04-02T155423.026.png",
-            "title": "Mens Rings",
+            "image": "shopify://shop_images/custom-2.png",
+            "title": "Custom Jewelry",
             "description": "<p>Shop</p>",
-            "link": "shopify://collections/mens-promise-rings"
-          }
-        },
-        "category_2": {
-          "type": "category_image",
-          "settings": {
-            "image": "shopify://shop_images/Untitled_design_-_2026-04-06T152137.870.png",
-            "title": "Couples Rings",
-            "description": "<p>Matching</p>",
-            "link": "shopify://collections/couples-promise-rings"
+            "link": "shopify://collections/custom-jewelry"
           }
         }
       },
       "block_order": [
-        "category_1",
+        "category_2",
         "category_3",
-        "category_4",
-        "category_2"
+        "category_1",
+        "category_4"
       ],
       "settings": {
         "title": "",
@@ -262,13 +262,13 @@
         "text_bNYtp4": {
           "type": "text",
           "settings": {
-            "text": "Rated 4.97 / 5 ★★★★★"
+            "text": "Rated 4.9 / 5 ★★★★★"
           }
         },
         "text_fnBnPg": {
           "type": "text",
           "settings": {
-            "text": "7000+ Promises made"
+            "text": "9000+ Promises made"
           }
         }
       },
@@ -289,7 +289,7 @@
         "section_vertical_spacing_desktop": 10,
         "item_horizontal_spacing_mobile": 35,
         "item_horizontal_spacing_desktop": 40,
-        "background": "#ddcbdd",
+        "background": "#75aedc",
         "text_color": "#ffffff"
       }
     },
@@ -317,7 +317,8 @@
             "text": "SHOP the full collection",
             "url": "",
             "background": "",
-            "text_color": ""
+            "text_color": "",
+            "custom_class": ""
           }
         }
       },
@@ -407,6 +408,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "separate_section_with_border": false,
+        "reduce_mobile_spacing": false,
         "stack_on_mobile": false,
         "icon_color": "",
         "text_color": "",
@@ -497,7 +499,7 @@
         "products_per_row_desktop": 4,
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
-        "subheading": "Discover"
+        "subheading": ""
       }
     },
     "rich_text_iM4XkL": {
@@ -506,7 +508,7 @@
         "subheading_LM9NRt": {
           "type": "subheading",
           "settings": {
-            "text": "<em>Our community love us</em>"
+            "text": "<em>Built on community</em>"
           }
         },
         "heading_feccrk": {
@@ -675,7 +677,7 @@
         "image_MrHrqA": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/map-3.png",
+            "image": "shopify://shop_images/Untitled_design_-_2026-06-10T091126.966.png",
             "width_mode": "custom",
             "max_width": 600,
             "mobile_max_width": 400
@@ -694,7 +696,8 @@
             "text": "Explore",
             "url": "shopify://pages/the-promise-world",
             "background": "#ffffff",
-            "text_color": "#1c1c1c"
+            "text_color": "#1c1c1c",
+            "custom_class": ""
           }
         }
       },
@@ -707,7 +710,7 @@
       ],
       "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
-        "color_scheme": "scheme-2ca1c54f-75f1-4890-b6c9-acb7092f2a37",
+        "color_scheme": "scheme-b68b61c5-ba0e-4161-a0e3-3d59622e9bf4",
         "separate_section_with_border": true,
         "content_width": "sm",
         "text_position": "center",
@@ -724,15 +727,15 @@
         "look_8iVTDG": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/2_c54fc5ab-38f2-451d-b91b-003d6922e521.png",
-            "hot_spots_background": "#ffffff",
-            "product_1": "heart-toi-et-moi-promise-ring",
-            "product_1_horizontal_position": 50,
-            "product_1_vertical_position": 55,
-            "product_2": "mixed-stone-pink-eternity-band",
+            "image": "shopify://shop_images/2_c5181f05-614e-43c6-b1dc-97b69d050d3f.png",
+            "hot_spots_background": "#f2eee7",
+            "product_1": "promise-sparkle-oval-ring",
+            "product_1_horizontal_position": 37,
+            "product_1_vertical_position": 52,
+            "product_2": "",
             "product_2_horizontal_position": 25,
             "product_2_vertical_position": 60,
-            "product_3": "promise-sparkle-oval-ring",
+            "product_3": "",
             "product_3_horizontal_position": 24,
             "product_3_vertical_position": 70,
             "product_4": "",
@@ -743,17 +746,17 @@
         "look_pEqhE9": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/1_9944c7d3-4d44-4e0f-9b60-dac801725443.png",
+            "image": "shopify://shop_images/1_29a624ce-d3c8-4816-8b46-cb81b8076d8a.png",
             "hot_spots_background": "#f2eee7",
-            "product_1": "promise-sparkle-oval-ring",
-            "product_1_horizontal_position": 45,
-            "product_1_vertical_position": 32,
-            "product_2": "russian-band",
-            "product_2_horizontal_position": 66,
-            "product_2_vertical_position": 47,
-            "product_3": "dainty-promise-band",
-            "product_3_horizontal_position": 68,
-            "product_3_vertical_position": 31,
+            "product_1": "modern-heirloom-birthstone-ring",
+            "product_1_horizontal_position": 24,
+            "product_1_vertical_position": 23,
+            "product_2": "name-engraved-slim-signet-ring",
+            "product_2_horizontal_position": 44,
+            "product_2_vertical_position": 34,
+            "product_3": "custom-curve-east-west-pear-ring",
+            "product_3_horizontal_position": 76,
+            "product_3_vertical_position": 83,
             "product_4": "",
             "product_4_horizontal_position": 85,
             "product_4_vertical_position": 85
@@ -777,12 +780,6 @@
     "rich_text_bPV3kh": {
       "type": "rich-text",
       "blocks": {
-        "subheading_EM4eUg": {
-          "type": "subheading",
-          "settings": {
-            "text": "Discover"
-          }
-        },
         "heading_dWYLiK": {
           "type": "heading",
           "settings": {
@@ -792,7 +789,6 @@
         }
       },
       "block_order": [
-        "subheading_EM4eUg",
         "heading_dWYLiK"
       ],
       "settings": {
@@ -1040,6 +1036,7 @@
         "collection_69kGwk",
         "collection_RxYN8b"
       ],
+      "disabled": true,
       "name": "t:sections.collection_list.presets.collection_list.name",
       "settings": {
         "color_scheme": "",
@@ -1067,7 +1064,7 @@
         "heading_WTQkVL": {
           "type": "heading",
           "settings": {
-            "text": "The Modern Home of Promise Rings",
+            "text": "The Home of the Promise™",
             "heading_tag": "h1"
           }
         },
@@ -1084,7 +1081,7 @@
         "richtext_paPaDA": {
           "type": "richtext",
           "settings": {
-            "content": "<p>At The Promise Co, promise rings are at the heart of everything we do.<br/><br/>A promise ring represents commitment, loyalty, and the intention to build a future together. Whether you’re celebrating a new relationship, marking an important milestone, or giving a meaningful gift, a promise ring captures that moment in a piece of jewellery designed to be worn every day.<br/><br/>Our collections bring together timeless designs, modern craftsmanship, and high-quality stones to create promise rings that feel special.<br/><br/>From delicate styles designed for her, to minimal bands for him, to matching rings for couples, every design in our collection reflects the same idea, a meaningful promise between two people.</p>"
+            "content": "<p>At The Promise Co., promise rings are at the heart of everything we do.<br/><br/>A promise ring represents commitment, loyalty, and the intention to build a future together. Whether you’re celebrating a new relationship, marking an important milestone, or giving a meaningful gift, a promise ring captures that moment in a piece of jewellery designed to be worn every day.<br/><br/>Our collections bring together timeless designs, modern craftsmanship, and high-quality stones to create promise rings that feel special.<br/><br/>From delicate styles designed for her, to minimal bands for him, to matching rings for couples, every design in our collection reflects the same idea, a meaningful promise between two people.</p>"
           }
         }
       },
@@ -1098,7 +1095,7 @@
       "settings": {
         "color_scheme": "",
         "separate_section_with_border": true,
-        "image": "shopify://shop_images/5_15afce99-2166-465c-af64-4383d1b964ab.png",
+        "image": "shopify://shop_images/Untitled_design_-_2026-09-16T150038.061.png",
         "reveal_on_scroll": true,
         "image_position": "start",
         "content_width": "sm",
