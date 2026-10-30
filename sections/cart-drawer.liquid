@@ -1,5 +1,14 @@
 <cart-drawer id="cart-drawer" class="cart-drawer drawer {% if cart.empty? %}drawer--center-body{% endif %} color-scheme color-scheme--scheme-2" initial-focus="false" handle-editor-events>
-  <p class="h4" slot="header">{{ 'cart.general.title' | t }}</p>
+  {%- liquid
+    assign visible_item_count = 0
+    for line_item in cart.items
+      assign bundle_role = line_item.properties._bundle_role
+      unless bundle_role == 'birthstone' or bundle_role == 'engraving'
+        assign visible_item_count = visible_item_count | plus: line_item.quantity
+      endunless
+    endfor
+  -%}
+  <p class="h4" slot="header">{{ 'cart.general.title_with_count' | t: count: visible_item_count }}</p>
   {%- if cart.empty? -%}
     <p class="h5 text-center">{{ 'cart.general.empty' | t }}</p>
   {%- else -%}
