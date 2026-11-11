@@ -9799,3 +9799,33 @@ span.ogg-font {
     padding: .5rem 1.125rem;
   }
 }
+
+@font-face {
+  font-family: "Reenie Beanie";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("reenie-beanie.woff2") format("woff2");
+}
+
+.font-heading, .font-heading .button {
+  font-family: var(--heading-font-family);
+}
+
+.font-body, .font-body .button {
+  font-family: var(--text-font-family);
+}
+
+.font-script, .font-script .button {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: Reenie Beanie, cursive;
+  font-size-adjust: .62;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.font-script :is(strong, em) {
+  font-weight: inherit;
+  font-style: inherit;
+}
