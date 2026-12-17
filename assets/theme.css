@@ -9553,6 +9553,7 @@ span.ogg-font {
 
 .promise-reviews {
   display: flex;
+  width: fit-content;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
